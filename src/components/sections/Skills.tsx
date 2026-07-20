@@ -1,4 +1,9 @@
 import { SKILL_GROUPS } from "@/constants";
+import {
+  PixelCard,
+  PixelCardContent,
+  PixelBadge,
+} from "@/components/ui";
 
 export const Skills = () => {
   return (
@@ -13,24 +18,20 @@ export const Skills = () => {
 
         <div className="grid gap-6 sm:grid-cols-2">
           {SKILL_GROUPS.map((group) => (
-            <div
-              key={group.title}
-              className="border-4 border-foreground bg-card p-5 shadow-[6px_6px_0_0_var(--accent)] dark:border-ring"
-            >
-              <h3 className="pixel-font mb-4 text-[0.7rem] text-primary">
-                {group.title}
-              </h3>
-              <div className="flex flex-wrap gap-2">
-                {group.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="border-2 border-foreground bg-background px-3 py-1 text-base text-foreground transition-colors hover:bg-secondary hover:text-secondary-foreground dark:border-ring"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <PixelCard key={group.title} font="normal">
+              <PixelCardContent className="p-5">
+                <h3 className="pixel-font mb-4 text-[0.7rem] text-primary">
+                  {group.title}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <PixelBadge key={skill} font="normal" variant="secondary">
+                      {skill}
+                    </PixelBadge>
+                  ))}
+                </div>
+              </PixelCardContent>
+            </PixelCard>
           ))}
         </div>
       </div>

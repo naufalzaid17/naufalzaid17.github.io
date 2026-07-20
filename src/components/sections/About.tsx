@@ -1,9 +1,6 @@
 import { MapPin, Briefcase, GraduationCap, Sparkles } from "lucide-react";
 import { PERSONAL_INFO } from "@/constants";
-import {
-  PixelCard,
-  PixelCardContent,
-} from "@/components/ui";
+import { PixelCard, PixelCardContent } from "@/components/ui";
 
 const facts = [
   { icon: MapPin, label: "Based in", value: "Bogor / Jakarta, ID" },
@@ -34,18 +31,17 @@ export const About = () => {
 
           <div className="grid gap-4 sm:grid-cols-2">
             {facts.map((fact) => (
-              <div
-                key={fact.label}
-                className="border-2 border-foreground bg-card p-4 shadow-[4px_4px_0_0_var(--primary)] dark:border-ring"
-              >
-                <fact.icon className="mb-3 h-6 w-6 text-primary" />
-                <p className="pixel-font text-[0.55rem] text-muted-foreground">
-                  {fact.label}
-                </p>
-                <p className="mt-1 text-lg leading-tight text-foreground">
-                  {fact.value}
-                </p>
-              </div>
+              <PixelCard key={fact.label} font="normal">
+                <PixelCardContent className="p-4">
+                  <fact.icon className="mb-3 h-6 w-6 text-primary" />
+                  <p className="pixel-font text-[0.55rem] text-muted-foreground">
+                    {fact.label}
+                  </p>
+                  <p className="mt-1 text-lg leading-tight text-foreground">
+                    {fact.value}
+                  </p>
+                </PixelCardContent>
+              </PixelCard>
             ))}
           </div>
         </div>

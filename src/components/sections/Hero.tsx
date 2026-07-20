@@ -1,7 +1,12 @@
-import Image from "next/image";
 import { Github, Linkedin, Mail, ArrowDown } from "lucide-react";
 import { PERSONAL_INFO, SOCIAL_LINKS } from "@/constants";
-import { PixelButton } from "@/components/ui";
+import {
+  PixelButton,
+  PixelBadge,
+  PixelAvatar,
+  PixelAvatarImage,
+  PixelAvatarFallback,
+} from "@/components/ui";
 import { formatUrl } from "@/utils";
 
 const iconMap = { Github, Linkedin, Mail };
@@ -24,24 +29,25 @@ export const Hero = () => {
       />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[auto_1fr]">
-        {/* Pixel-framed avatar */}
+        {/* Pixelact avatar */}
         <div className="mx-auto md:mx-0">
-          <div className="relative w-44 border-4 border-foreground bg-card p-2 shadow-[8px_8px_0_0_var(--primary)] md:w-56 dark:border-ring">
-            <Image
+          <PixelAvatar
+            variant="square"
+            className="h-44 w-44 md:h-56 md:w-56"
+          >
+            <PixelAvatarImage
               src={PERSONAL_INFO.profileImage}
               alt={PERSONAL_INFO.name}
-              width={320}
-              height={320}
-              priority
-              className="h-auto w-full"
+              className="object-cover"
             />
-          </div>
+            <PixelAvatarFallback>NZ</PixelAvatarFallback>
+          </PixelAvatar>
         </div>
 
         <div className="text-center md:text-left">
-          <p className="pixel-font mb-4 inline-block border-2 border-foreground bg-secondary px-3 py-2 text-[0.6rem] text-secondary-foreground dark:border-ring">
-            {"> "}Hello world, I&apos;m
-          </p>
+          <div className="mb-4 flex justify-center md:justify-start">
+            <PixelBadge variant="secondary">{"> Hello world, I'm"}</PixelBadge>
+          </div>
 
           <h1 className="pixel-font mb-4 text-2xl leading-tight text-foreground sm:text-3xl md:text-4xl">
             {PERSONAL_INFO.name}
