@@ -1,24 +1,67 @@
-import { NAVIGATION_ITEMS } from '../../constants';
+"use client";
+
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { NAVIGATION_ITEMS } from "@/constants";
+import { cn } from "@/lib/utils";
 
 export const Navigation = () => {
+  const [open, setOpen] = useState(false);
+
   return (
-    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-sm border-b border-gray-200 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between items-center h-16">
-          <div className="font-bold text-xl text-gray-900">Portfolio</div>
-          <div className="hidden md:flex space-x-8">
-            {NAVIGATION_ITEMS.map((item) => (
+    <nav className="fixed top-0 left-0 z-50 w-full border-b-4 border-foreground bg-background/95 backdrop-blur-sm dark:border-ring">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+        <a
+          href="#hero"
+          className="pixel-font text-sm text-primary transition-colors hover:text-accent"
+        >
+          NZ<span className="text-foreground">.dev</span>
+        </a>
+
+        {/* Desktop links */}
+        <ul className="hidden items-center gap-6 md:flex">
+          {NAVIGATION_ITEMS.map((item) => (
+            <li key={item.name}>
               <a
-                key={item.name}
                 href={item.href}
-                className="text-gray-700 hover:text-gray-900 transition-colors"
+                className="pixel-font text-xs text-foreground transition-colors hover:text-primary"
               >
                 {item.name}
               </a>
-            ))}
-          </div>
-        </div>
+            </li>
+          ))}
+        </ul>
+
+        {/* Mobile toggle */}
+        <button
+          className="pixel-font flex h-9 w-9 items-center justify-center rounded-none border-2 border-foreground text-foreground md:hidden dark:border-ring"
+          aria-label="Toggle navigation menu"
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
       </div>
+
+      {/* Mobile menu */}
+      <ul
+        className={cn(
+          "flex-col gap-1 border-t-4 border-foreground bg-background px-4 py-3 md:hidden dark:border-ring",
+          open ? "flex" : "hidden"
+        )}
+      >
+        {NAVIGATION_ITEMS.map((item) => (
+          <li key={item.name}>
+            <a
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="pixel-font block py-2 text-xs text-foreground transition-colors hover:text-primary"
+            >
+              {item.name}
+            </a>
+          </li>
+        ))}
+      </ul>
     </nav>
   );
 };

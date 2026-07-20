@@ -1,21 +1,51 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Press_Start_2P, VT323 } from "next/font/google";
 import "./globals.css";
+import { ThemeSwitcher } from "@/components/ui/ThemeSwitcher";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const pixelHeading = Press_Start_2P({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-pixel",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const pixelBody = VT323({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-retro",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Naufal - Full Stack Developer",
-  description: "Portfolio of Naufal, a passionate full-stack developer creating amazing digital experiences",
+  title: "Muhammad Naufal Zaidan — Fullstack Developer & AI/ML Enthusiast",
+  description:
+    "Portfolio of Muhammad Naufal Zaidan, a Fullstack Developer and AI/ML Enthusiast building web applications with React, Next.js, Laravel and Python.",
+  keywords: [
+    "Muhammad Naufal Zaidan",
+    "Fullstack Developer",
+    "Software Engineer",
+    "Next.js",
+    "React",
+    "Laravel",
+    "AI/ML",
+    "Portfolio",
+  ],
+  authors: [{ name: "Muhammad Naufal Zaidan" }],
 };
+
+// Set the theme before first paint to avoid a flash of the wrong theme.
+const themeScript = `
+(function () {
+  try {
+    var stored = localStorage.getItem('theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (stored === 'dark' || (!stored && prefersDark)) {
+      document.documentElement.classList.add('dark');
+    }
+  } catch (e) {}
+})();
+`;
 
 export default function RootLayout({
   children,
@@ -23,11 +53,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${pixelHeading.variable} ${pixelBody.variable} antialiased`}
       >
         {children}
+        <ThemeSwitcher />
       </body>
     </html>
   );

@@ -1,50 +1,69 @@
-import { Github, Linkedin, Mail } from "lucide-react";
-import { Button } from '../ui/Button';
-import { SOCIAL_LINKS, PERSONAL_INFO } from '../../constants';
-import { formatUrl } from '../../utils';
+import { Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
+import { PERSONAL_INFO, SOCIAL_LINKS } from "@/constants";
+import { PixelButton, PixelCard, PixelCardContent } from "@/components/ui";
+import { formatUrl } from "@/utils";
 
-const iconMap = {
-  Github,
-  Linkedin,
-  Mail,
-};
+const iconMap = { Github, Linkedin, Mail };
 
 export const Contact = () => {
   return (
-    <section id="contact" className="py-20 bg-white px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Let's Work Together</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            I'm always interested in new opportunities and exciting projects
-          </p>
-        </div>
-        <div className="max-w-md mx-auto">
-          <div className="text-center space-y-6">
-            <p className="text-gray-600">
-              Feel free to reach out if you'd like to work together or just want to say hello!
-            </p>
-            <div className="flex justify-center space-x-6">
+    <section id="contact" className="bg-muted px-4 py-20">
+      <div className="mx-auto max-w-3xl text-center">
+        <span className="pixel-font text-xs text-primary">// 06</span>
+        <h2 className="pixel-font mt-2 text-xl text-foreground sm:text-2xl">
+          Let&apos;s Work Together
+        </h2>
+        <p className="mx-auto mt-4 max-w-xl text-lg leading-relaxed text-foreground">
+          I&apos;m open to new opportunities and interesting projects. Feel free
+          to reach out — I&apos;ll get back to you as soon as I can.
+        </p>
+
+        <PixelCard font="normal" className="mt-10">
+          <PixelCardContent className="p-8">
+            <div className="mb-6 flex flex-col items-center gap-3 text-lg text-foreground">
+              <a
+                href={`mailto:${PERSONAL_INFO.email}`}
+                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+              >
+                <Mail className="h-5 w-5 text-primary" />
+                {PERSONAL_INFO.email}
+              </a>
+              <a
+                href={`tel:${PERSONAL_INFO.phone.replace(/[^+\d]/g, "")}`}
+                className="inline-flex items-center gap-2 transition-colors hover:text-primary"
+              >
+                <Phone className="h-5 w-5 text-primary" />
+                {PERSONAL_INFO.phone}
+              </a>
+              <span className="inline-flex items-center gap-2 text-muted-foreground">
+                <MapPin className="h-5 w-5 text-primary" />
+                {PERSONAL_INFO.location}
+              </span>
+            </div>
+
+            <PixelButton asChild size="lg">
+              <a href={`mailto:${PERSONAL_INFO.email}`}>Send me an email</a>
+            </PixelButton>
+
+            <div className="mt-8 flex justify-center gap-4">
               {SOCIAL_LINKS.map((social) => {
-                const IconComponent = iconMap[social.icon as keyof typeof iconMap];
+                const Icon = iconMap[social.icon];
                 return (
                   <a
                     key={social.name}
                     href={formatUrl(social.url)}
-                    className="text-gray-600 hover:text-gray-900 transition-colors"
+                    target={social.icon === "Mail" ? undefined : "_blank"}
+                    rel="noopener noreferrer"
+                    aria-label={social.name}
+                    className="flex h-11 w-11 items-center justify-center rounded-none border-2 border-foreground bg-background text-foreground transition-transform hover:-translate-y-0.5 dark:border-ring"
                   >
-                    <IconComponent className="w-6 h-6" />
+                    <Icon className="h-5 w-5" />
                   </a>
                 );
               })}
             </div>
-            <div className="pt-8">
-              <Button href={`mailto:${PERSONAL_INFO.email}`}>
-                Send Email
-              </Button>
-            </div>
-          </div>
-        </div>
+          </PixelCardContent>
+        </PixelCard>
       </div>
     </section>
   );

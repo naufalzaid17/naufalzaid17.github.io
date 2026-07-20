@@ -1,56 +1,71 @@
-import { Github, ExternalLink } from "lucide-react";
-import { PROJECTS, TECHNOLOGIES } from '../../constants';
-import { Card } from '../ui/Card';
-import { getTechnologyColor } from '../../utils';
+import { ExternalLink } from "lucide-react";
+import { PROJECTS } from "@/constants";
+import {
+  PixelCard,
+  PixelCardContent,
+  PixelBadge,
+  PixelButton,
+} from "@/components/ui";
 
 export const Projects = () => {
   return (
-    <section id="projects" className="py-20 bg-gray-50 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Featured Projects</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            Here are some of the projects I've worked on recently
-          </p>
+    <section id="projects" className="bg-muted px-4 py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12">
+          <span className="pixel-font text-xs text-primary">// 04</span>
+          <h2 className="pixel-font mt-2 text-xl text-foreground sm:text-2xl">
+            Featured Projects
+          </h2>
         </div>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {PROJECTS.map((project) => (
-            <Card key={project.id} className="overflow-hidden">
-              <div className="h-48 bg-gradient-to-br from-blue-400 to-purple-500 flex items-center justify-center">
-                <div className="text-white text-center">
-                  <div className="text-4xl mb-2">🚀</div>
-                  <div className="text-lg font-semibold">Project {project.id}</div>
-                </div>
-              </div>
-              <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-2">{project.title}</h3>
-                <p className="text-gray-600 mb-4">
+            <PixelCard
+              key={project.id}
+              font="normal"
+              className="transition-transform hover:-translate-y-1"
+            >
+              <PixelCardContent className="flex h-full flex-col p-5">
+                <h3 className="pixel-font text-[0.8rem] leading-relaxed text-foreground">
+                  {project.title}
+                </h3>
+                <p className="mt-2 text-sm text-primary">{project.context}</p>
+
+                <p className="mt-3 flex-1 text-base leading-relaxed text-foreground">
                   {project.description}
                 </p>
-                <div className="mb-4">
-                  <div className="flex flex-wrap gap-1">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className={`${getTechnologyColor(tech, TECHNOLOGIES)} px-2 py-1 rounded text-xs`}
+
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.technologies.map((tech) => (
+                    <PixelBadge key={tech} font="normal" variant="outline">
+                      {tech}
+                    </PixelBadge>
+                  ))}
+                </div>
+
+                {project.links && project.links.length > 0 && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {project.links.map((link) => (
+                      <PixelButton
+                        key={link.url}
+                        asChild
+                        variant="secondary"
+                        size="sm"
                       >
-                        {tech}
-                      </span>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          <ExternalLink className="mr-1 h-3 w-3" />
+                          {link.label}
+                        </a>
+                      </PixelButton>
                     ))}
                   </div>
-                </div>
-                <div className="flex space-x-4">
-                  <a href={project.githubUrl} className="text-blue-600 hover:text-blue-800 flex items-center">
-                    <Github className="w-4 h-4 mr-1" />
-                    Code
-                  </a>
-                  <a href={project.liveUrl} className="text-blue-600 hover:text-blue-800 flex items-center">
-                    <ExternalLink className="w-4 h-4 mr-1" />
-                    Live Demo
-                  </a>
-                </div>
-              </div>
-            </Card>
+                )}
+              </PixelCardContent>
+            </PixelCard>
           ))}
         </div>
       </div>
