@@ -1,14 +1,17 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Static HTML export for GitHub Pages (naufalzaid17.github.io)
-  output: "export",
-  // GitHub Pages has no image optimization server, so serve images as-is.
+  // GitHub Pages configuration
+  basePath: process.env.NODE_ENV === 'production' ? '/naufalzaid17.github.io' : '',
+  assetPrefix: process.env.NODE_ENV === 'production' ? '/naufalzaid17.github.io/' : '',
+  
+  // Export static HTML for GitHub Pages
+  output: 'export',
+  
+  // Disable server-side features not supported on GitHub Pages
   images: {
     unoptimized: true,
   },
-  // Emit URLs with a trailing slash so static hosting resolves routes cleanly.
-  trailingSlash: true,
 };
 
 export default nextConfig;

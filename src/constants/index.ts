@@ -193,30 +193,14 @@ export const EDUCATION: Education[] = [
   },
 ];
 
-export const ORGANIZATIONS: Organization[] = [
-  {
-    role: "Logistic Officer",
-    organization: "Himpunan Mahasiswa Informatika (HIMA IF), Telkom University",
-    period: "Aug 2021 – Jan 2023",
+export const PERSONAL_INFO = {
+  name: 'Muhammad Naufal Zaidan',
+  title: 'Full Stack Developer | Software Engineer',
+  description: 'Building scalable web applications and digital solutions with modern technologies',
+  about: {
+    story: "I'm a passionate full-stack developer with experience in modern web technologies. I enjoy building scalable applications and solving complex problems through clean, efficient code.",
+    additional: "When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing knowledge with the developer community.",
   },
-];
-
-export const CERTIFICATIONS: Certification[] = [
-  {
-    name: "THRIVE: Kickstart Your Journey as Software Developer",
-    issuer: "Webinar",
-  },
-  {
-    name: "English Proficiency Test (EPRT) — Home Edition",
-  },
-];
-
-export const SOCIAL_LINKS: SocialLink[] = [
-  { name: "GitHub", url: "https://github.com/naufalzaid17", icon: "Github" },
-  {
-    name: "LinkedIn",
-    url: "https://www.linkedin.com/in/naufalzaid17",
-    icon: "Linkedin",
-  },
-  { name: "Email", url: "mailto:naufalzaid17@gmail.com", icon: "Mail" },
-];
+  email: 'naufalzaid17@gmail.com',
+  profileImage: '/Profiles.jpg',
+};

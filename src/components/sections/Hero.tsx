@@ -13,43 +13,23 @@ const iconMap = { Github, Linkedin, Mail };
 
 export const Hero = () => {
   return (
-    <section
-      id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden bg-background px-4 pt-24 pb-16"
-    >
-      {/* Retro grid backdrop */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.12]"
-        style={{
-          backgroundImage:
-            "linear-gradient(var(--primary) 2px, transparent 2px), linear-gradient(90deg, var(--primary) 2px, transparent 2px)",
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 md:grid-cols-[auto_1fr]">
-        {/* Pixelact avatar */}
-        <div className="mx-auto md:mx-0">
-          <PixelAvatar
-            variant="square"
-            className="h-44 w-44 md:h-56 md:w-56"
-          >
-            <PixelAvatarImage
-              src={PERSONAL_INFO.profileImage}
-              alt={PERSONAL_INFO.name}
-              className="object-cover"
-            />
-            <PixelAvatarFallback>NZ</PixelAvatarFallback>
-          </PixelAvatar>
-        </div>
-
-        <div className="text-center md:text-left">
-          <div className="mb-4 flex justify-center md:justify-start">
-            <PixelBadge variant="secondary">{"> Hello world, I'm"}</PixelBadge>
+    <section className="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-indigo-100 px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="text-center">
+          <div className="mb-8">
+            <div className="relative inline-block">
+              <Image
+                src={PERSONAL_INFO.profileImage}
+                alt={`${PERSONAL_INFO.name} profile`}
+                width={250}
+                height={250}
+                className="mx-auto rounded-full border-2 border-white shadow-xl"
+              />
+              <div className="absolute inset-0 rounded-full bg-gradient-to-t from-black/20 to-transparent"></div>
+            </div>
           </div>
 
-          <h1 className="pixel-font mb-4 text-2xl leading-tight text-foreground sm:text-3xl md:text-4xl">
+          <h1 className="text-3xl md:text-5xl font-bold text-gray-900 mb-2">
             {PERSONAL_INFO.name}
           </h1>
 
