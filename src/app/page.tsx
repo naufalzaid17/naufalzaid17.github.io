@@ -1,13 +1,28 @@
-import { Navigation, Footer, Hero, About, Projects, Contact } from '../components';
+import {
+  Navigation,
+  Footer,
+  Hero,
+  About,
+  Experience,
+  Skills,
+  Projects,
+  Education,
+  Contact,
+} from "@/components";
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-background">
       <Navigation />
-      <Hero />
-      <About />
-      <Projects />
-      <Contact />
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Skills />
+        <Projects />
+        <Education />
+        <Contact />
+      </main>
       <Footer />
     </div>
   );

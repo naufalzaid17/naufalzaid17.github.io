@@ -1,40 +1,52 @@
-import { TECHNOLOGIES, PERSONAL_INFO } from '../../constants';
-import { getTechnologyColor } from '../../utils';
+import { MapPin, Briefcase, GraduationCap, Sparkles } from "lucide-react";
+import { PERSONAL_INFO } from "@/constants";
+import {
+  PixelCard,
+  PixelCardContent,
+} from "@/components/ui";
+
+const facts = [
+  { icon: MapPin, label: "Based in", value: "Bogor / Jakarta, ID" },
+  { icon: Briefcase, label: "Now", value: "App Developer @ BNI" },
+  { icon: GraduationCap, label: "Degree", value: "Informatics, Telkom Univ." },
+  { icon: Sparkles, label: "Exploring", value: "AI & LLMs" },
+];
 
 export const About = () => {
   return (
-    <section id="about" className="py-20 bg-white px-4 sm:px-6 lg:px-8">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">About Me</h2>
-          <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-            I love turning ideas into reality through code and design
-          </p>
+    <section id="about" className="bg-background px-4 py-20">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12">
+          <span className="pixel-font text-xs text-primary">// 01</span>
+          <h2 className="pixel-font mt-2 text-xl text-foreground sm:text-2xl">
+            About Me
+          </h2>
         </div>
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div>
-            <h3 className="text-2xl font-semibold text-gray-900 mb-4">My Story</h3>
-            <p className="text-gray-600 mb-6 leading-relaxed">
-              {PERSONAL_INFO.about.story}
-            </p>
-            <p className="text-gray-600 leading-relaxed">
-              {PERSONAL_INFO.about.additional}
-            </p>
-          </div>
-          <div className="space-y-6">
-            <div className="bg-gray-50 p-6 rounded-lg">
-              <h4 className="font-semibold text-gray-900 mb-2">Technologies I Work With</h4>
-              <div className="flex flex-wrap gap-2">
-                {TECHNOLOGIES.map((tech) => (
-                  <span
-                    key={tech.name}
-                    className={`${getTechnologyColor(tech.name, TECHNOLOGIES)} px-3 py-1 rounded-full text-sm`}
-                  >
-                    {tech.name}
-                  </span>
-                ))}
+
+        <div className="grid gap-8 md:grid-cols-[1.4fr_1fr] md:items-start">
+          <PixelCard font="normal">
+            <PixelCardContent className="p-6">
+              <p className="text-lg leading-relaxed text-foreground">
+                {PERSONAL_INFO.summary}
+              </p>
+            </PixelCardContent>
+          </PixelCard>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            {facts.map((fact) => (
+              <div
+                key={fact.label}
+                className="border-2 border-foreground bg-card p-4 shadow-[4px_4px_0_0_var(--primary)] dark:border-ring"
+              >
+                <fact.icon className="mb-3 h-6 w-6 text-primary" />
+                <p className="pixel-font text-[0.55rem] text-muted-foreground">
+                  {fact.label}
+                </p>
+                <p className="mt-1 text-lg leading-tight text-foreground">
+                  {fact.value}
+                </p>
               </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>
